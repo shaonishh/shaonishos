@@ -1,0 +1,12 @@
+{lib, ...}: {
+  # Extra binary caches (Hyprland cache removed: not used with Niri).
+  nix.settings = {
+    substituters = lib.mkAfter [
+      "https://cache.nixos.org"
+      "https://nix-community.cachix.org"
+    ];
+    trusted-public-keys = lib.mkAfter [
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+    ];
+  };
+}

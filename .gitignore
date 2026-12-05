@@ -1,0 +1,12 @@
+# Secrets
+secrets/
+*.key
+*.pem
+*.age
+*.gpg
+.env
+
+# Temporary files
+*.swp
+*~
+.DS_Store

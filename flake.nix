@@ -1,0 +1,294 @@
+{
+  description = "shaonishos: one flake, one machine, fully declarative";
+
+  inputs = {
+    # shaonishos inputs
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
+
+    luciole.url = "github:noctalia-dev/luciole";
+
+
+    pjsk-cursors = {
+      url = "github:MystiaFin/pjsk-cursors-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixvim.url = "github:nix-community/nixvim";
+
+
+    treefmt = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # saygo-png flake inputs
+    nixpkgs-u.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    nixpkgs-gpu.url = "github:nixos/nixpkgs/d4f25a3e562008648d45bcf2d70bcc7422cad84e";
+
+    crane.url = "github:ipetkov/crane";
+
+    agent-sandbox = {
+      url = "github:archie-judd/agent-sandbox.nix";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs-u";
+    };
+
+   
+    systems.url = "github:nix-systems/x86_64-linux";
+
+    process = {
+      url = "github:saygo-png/process/sayfork";
+      flake = false;
+    };
+
+    niceHaskell = {
+      url = "github:saygo-png/nice-nixpkgs-haskell";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-u";
+        systems.follows = "systems";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
+
+    nixos-hardware = {
+      url = "github:nixos/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs = {
+        nixpkgs.follows = "";
+        home-manager.follows = "";
+      };
+    };
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    drugtracker2 = {
+      url = "github:saygo-png/drugTracker2";
+      inputs = {
+        treefmt-nix.follows = "treefmt-nix";
+        nixpkgs.follows = "nixpkgs-u";
+        systems.follows = "systems";
+        niceHaskell.follows = "niceHaskell";
+      };
+    };
+
+    saywallpaper = {
+      url = "github:saygo-png/Saywallpaper";
+      inputs = {
+        treefmt-nix.follows = "treefmt-nix";
+        nixpkgs.follows = "nixpkgs-u";
+        systems.follows = "systems";
+        niceHaskell.follows = "niceHaskell";
+      };
+    };
+
+    saybar = {
+      url = "github:saygo-png/saybar";
+      inputs = {
+        treefmt-nix.follows = "treefmt-nix";
+        nixpkgs.follows = "nixpkgs-u";
+        systems.follows = "systems";
+        niceHaskell.follows = "niceHaskell";
+        hs-bindgen.inputs.flake-parts.follows = "flake-parts";
+      };
+    };
+
+    stylix = {
+      url = "github:danth/stylix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs-u";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+
+        nur.follows = "";
+        base16-fish.follows = "";
+        base16-helix.follows = "";
+        base16-vim.follows = "";
+        firefox-gnome-theme.follows = "";
+        tinted-kitty.follows = "";
+        tinted-schemes.follows = "";
+        tinted-tmux.follows = "";
+        tinted-zed.follows = "";
+        gnome-shell.follows = "";
+      };
+    };
+
+    zlequalizer = {
+      url = "github:saygo-png/ZLEqualizer-nix";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    gruvbox-vesktop = {
+      url = "github:shvedes/discord-gruvbox";
+      flake = false;
+    };
+
+    firefox-addons = {
+      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    # sab131x flake inputs
+    nixdatifier = {
+      url = "github:Muddyblack/nixdatifier";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-u,
+      systems,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      username = "shaonishos";
+      palette = import ./lib/palette.nix;
+
+      # shaonishos outputs
+      mine = {
+        nixosConfigurations.shaonishos = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs username palette; };
+          modules = [ ./hosts/shaonishos ];
+        };
+      };
+
+      # saygo-png outputs
+      saygo =
+        let
+          nixpkgs = nixpkgs-u;
+
+          inherit (nixpkgs) lib;
+
+          eachSystem = lib.genAttrs (import systems);
+          pkgsFor = nixpkgs.legacyPackages;
+
+          treefmtEval = eachSystem (
+            system: inputs.treefmt-nix.lib.evalModule pkgsFor.${system} ./lib/treefmt.nix
+          );
+
+          devEnvs = pkgs: {
+            typst = [
+              pkgs.typst
+              pkgs.tinymist
+            ];
+          };
+        in
+        {
+          formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
+
+          packages = eachSystem (system: {
+            saygo-utils = pkgsFor.${system}.callPackage ./saygo-utils {
+              niceHaskell = inputs.niceHaskell.outputs.niceHaskell.${system};
+              processSrc = inputs.process;
+            };
+          });
+
+          devShells = eachSystem (
+            system:
+            let
+              pkgs = pkgsFor.${system};
+              hPkgs = pkgs.haskellPackages;
+            in
+            {
+              haskellShell = pkgs.mkShell {
+                inputsFrom = [ self.packages.${system}.saygo-utils.env ];
+                env = {
+                  RUNTIME_INPUTS = self.packages.${system}.saygo-utils.runtimeInputs;
+                }
+                // self.packages.${system}.saygo-utils.shellEnv;
+                buildInputs = [ pkgs.zlib ];
+                packages = [
+                  hPkgs.cabal-install
+                  hPkgs.haskell-language-server
+                ];
+              };
+            }
+          );
+
+          apps = eachSystem (
+            system:
+            lib.mapAttrs (name: drv: {
+              type = "app";
+              program = "${drv}/bin/${name}";
+              meta.description = "Utility";
+            }) self.packages.${system}.saygo-utils.programs
+          );
+
+          checks = eachSystem (system: {
+            formatting = treefmtEval.${system}.config.build.check self;
+          });
+
+          devEnvs = eachSystem (
+            system:
+            let
+              pkgs = pkgsFor.${system};
+              mkEnvs = lib.mapAttrs (
+                name: paths:
+                pkgs.buildEnv {
+                  name = "dev-env-${name}";
+                  inherit paths;
+                }
+              );
+            in
+            mkEnvs (devEnvs pkgs)
+          );
+        };
+    in
+    {
+      inherit (saygo)
+        formatter
+        packages
+        devShells
+        apps
+        devEnvs
+        checks
+        ;
+
+      inherit (mine) nixosConfigurations;
+    };
+}
