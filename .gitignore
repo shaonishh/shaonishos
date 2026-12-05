@@ -10,3 +10,4 @@ secrets/
 *.swp
 *~
 .DS_Store
+site/
