@@ -1,50 +1,100 @@
 #!/usr/bin/env bash
-# Builds ./site from the git-tracked files only (untracked files are never published).
+# shaonishos Neocities mirror builder (v3, Forgejo layout).
+# Reads the git repo it lives in and writes a static site into ./site
+# Needs only: bash, git, sed, awk, wc, grep (no jq, no python, no node).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-OUT=site
-REPO_URL="${REPO_URL:-https://github.com/shaonishh/shaonishos}"
+OWNER="shaonishh"
+NAME="shaonishos"
+DESC="A comfy, cozy and soothing NixOS system. Niri and Hyprland with Noctalia."
+TOPICS="flake nix nixos"
+GH="https://github.com/$OWNER/$NAME"
+OUT="site"
+MAXBYTES=600000
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
 
 rm -rf "$OUT"
 mkdir -p "$OUT/repo"
-cp site-src/index.html site-src/style.css site-src/app.js "$OUT/"
 
-esc() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
+HEAD_HASH="$(git rev-parse --short HEAD)"
+HEAD_META="$(git log -1 --format='%s%x09%ct%x09%h')"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 
-entries=()
+# published name: every file gets .txt, a leading dot in any path part becomes dot-
+pub() { printf '%s' "$1" | sed -E 's#(^|/)\.#\1dot-#g'; printf '.txt'; }
+# escape for a JS double-quoted string
+esc() { sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/\r//g'; }
+jstr() { printf '"%s"' "$(printf '%s' "$1" | esc)"; }
+
+# ---- files -----------------------------------------------------------------
+: > "$TMP/files.tsv"
 while IFS= read -r -d '' f; do
-  case "$f" in
-    *\"*|*\\*) echo "skip (odd file name): $f" >&2; continue ;;
-  esac
   [ -f "$f" ] || continue
-  size=$(wc -c < "$f" | tr -d ' ')
-  bin=false
-  if [ "$size" -gt 0 ] && ! grep -Iq . "$f"; then bin=true; fi
-  if [ "$bin" = false ]; then
-    mkdir -p "$OUT/repo/$(dirname "$f")"
-    cp "$f" "$OUT/repo/$f.txt"
-  fi
-  entries+=("    {\"path\": \"$f\", \"size\": $size, \"bin\": $bin}")
+  case "$f" in site/*) continue ;; esac
+  sz="$(wc -c < "$f" | tr -d ' ')"
+  if [ "$sz" -gt 0 ]; then grep -Iq . "$f" || continue; fi   # skip binaries
+  [ "$sz" -le "$MAXBYTES" ] || continue
+  p="$(pub "$f")"
+  mkdir -p "$OUT/repo/$(dirname "$p")"
+  cp "$f" "$OUT/repo/$p"
+  meta="$(git log -1 --format='%s%x09%ct%x09%h' -- "$f" 2>/dev/null || true)"
+  [ -n "$meta" ] || meta="$HEAD_META"
+  printf '%s\t%s\t%s\t%s\n' "$f" "$sz" "$meta" "$p" >> "$TMP/files.tsv"
 done < <(git ls-files -z)
 
-[ "${#entries[@]}" -gt 0 ] || { echo "no tracked files found" >&2; exit 1; }
+NFILES="$(wc -l < "$TMP/files.tsv" | tr -d ' ')"
 
-hash=$(git log -1 --format=%h)
-date=$(git log -1 --format=%cI)
-author=$(git log -1 --format=%an)
-msg=$(git log -1 --format=%s)
+# ---- directories -----------------------------------------------------------
+cut -f1 "$TMP/files.tsv" | awk -F/ '{p=""; for(i=1;i<NF;i++){p=(p?p"/":"") $i; print p}}' | sort -u > "$TMP/dirs.txt"
+: > "$TMP/dirs.tsv"
+while IFS= read -r d; do
+  [ -n "$d" ] || continue
+  meta="$(git log -1 --format='%s%x09%ct%x09%h' -- "$d" 2>/dev/null || true)"
+  [ -n "$meta" ] || meta="$HEAD_META"
+  printf '%s\t%s\n' "$d" "$meta" >> "$TMP/dirs.tsv"
+done < "$TMP/dirs.txt"
+
+# ---- history ---------------------------------------------------------------
+git log -n 300 --format='%h%x09%ct%x09%an%x09%s' > "$TMP/log.tsv"
+
+COMMITS="$(git rev-list --count HEAD)"
+BRANCHES="$(git for-each-ref refs/heads | wc -l | tr -d ' ')"
+TAGS="$(git tag | wc -l | tr -d ' ')"
+SIZE="$(git count-objects -v | awk '/^size:|^size-pack:/{s+=$2} END{print (s+0)*1024}')"
+FIRST="$(git log --format=%ct | tail -1)"
+HEAD_AUTHOR="$(git log -1 --format=%an)"
+BUILT="$(date +%s)"
+
+# optional images: drop site-src/avatar.(png|jpg|jpeg|webp|gif|svg) and site-src/repo-icon.(same) to use them
+AVATAR=""; ICON=""
+for e in png jpg jpeg webp gif svg; do
+  if [ -z "$AVATAR" ] && [ -f "site-src/avatar.$e" ]; then cp "site-src/avatar.$e" "$OUT/"; AVATAR="avatar.$e"; fi
+  if [ -z "$ICON" ] && [ -f "site-src/repo-icon.$e" ]; then cp "site-src/repo-icon.$e" "$OUT/"; ICON="repo-icon.$e"; fi
+done
+
+TOPICS_JS=""
+for t in $TOPICS; do TOPICS_JS="$TOPICS_JS\"$t\","; done
 
 {
-  printf '{\n  "repo": "%s",\n' "$(esc "$REPO_URL")"
-  printf '  "commit": {"hash": "%s", "date": "%s", "author": "%s", "message": "%s"},\n' \
-    "$hash" "$date" "$(esc "$author")" "$(esc "$msg")"
-  printf '  "files": [\n'
-  last=$(( ${#entries[@]} - 1 ))
-  for i in "${!entries[@]}"; do
-    if [ "$i" -lt "$last" ]; then printf '%s,\n' "${entries[$i]}"; else printf '%s\n' "${entries[$i]}"; fi
-  done
-  printf '  ]\n}\n'
-} > "$OUT/tree.json"
+  printf 'window.REPO = {\n'
+  printf 'owner:%s,name:%s,desc:%s,gh:%s,branch:%s,\n' "$(jstr "$OWNER")" "$(jstr "$NAME")" "$(jstr "$DESC")" "$(jstr "$GH")" "$(jstr "$BRANCH")"
+  printf 'topics:[%s],commits:%s,branches:%s,tags:%s,size:%s,first:%s,built:%s,\n' "$TOPICS_JS" "$COMMITS" "$BRANCHES" "$TAGS" "$SIZE" "${FIRST:-0}" "$BUILT"
+  printf 'head:%s,author:%s,avatar:%s,icon:%s,\n' "$(jstr "$HEAD_HASH")" "$(jstr "$HEAD_AUTHOR")" "$(jstr "$AVATAR")" "$(jstr "$ICON")"
+  printf 'files:[\n'
+  esc < "$TMP/files.tsv" | awk -F'\t' '{printf "[\"%s\",%s,\"%s\",%s,\"%s\",\"%s\"],\n",$1,$2,$3,$4,$5,$6}'
+  printf '],\ndirs:[\n'
+  esc < "$TMP/dirs.tsv" | awk -F'\t' '{printf "[\"%s\",\"%s\",%s,\"%s\"],\n",$1,$2,$3,$4}'
+  printf '],\nlog:[\n'
+  esc < "$TMP/log.tsv" | awk -F'\t' '{printf "[\"%s\",%s,\"%s\",\"%s\"],\n",$1,$2,$3,$4}'
+  printf ']};\n'
+} > "$OUT/data.js"
 
-echo "built $OUT/: ${#entries[@]} files from commit $hash"
+# ---- static assets ---------------------------------------------------------
+sed "s/__V__/$HEAD_HASH-$BUILT/g" site-src/index.html > "$OUT/index.html"
+cp site-src/style.css "$OUT/style.css"
+cp site-src/app.js "$OUT/app.js"
+
+echo "built site/: $NFILES files from commit $HEAD_HASH"
