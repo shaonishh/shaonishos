@@ -19,6 +19,7 @@
     ./yt-dlp.nix
     ./nushell.nix
     ./cli-tools.nix
+    ./yazi.nix
   ];
 
   home = {

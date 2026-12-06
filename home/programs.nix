@@ -114,35 +114,36 @@ in
 
 
 
+  # eza colors, four-color version: pink 168;31;88  teal 23;97;93  ink 35;28;26
   home.sessionVariables.EZA_COLORS = lib.concatStringsSep ":" [
-    "di=38;2;232;165;190"  # directories -> pink
-    "ex=38;2;217;143;163"  # executables -> rose
-    "ln=38;2;217;143;163"  # symlink name -> rose
-    "lp=38;2;110;110;115"  # symlink target path -> muted gray
-    "or=38;2;255;59;48"    # broken symlink -> red
-    "bo=38;2;255;59;48"    # broken symlink -> red
-    "fi=38;2;29;29;31"     # regular files -> dark text
-    "da=38;2;110;110;115"  # dates -> muted gray
+    "di=1;38;2;168;31;88"  # directories -> pink, bold
+    "ex=1;38;2;23;97;93"   # executables -> teal, bold
+    "ln=38;2;23;97;93"     # symlink name -> teal
+    "lp=38;2;35;28;26"     # symlink target path -> ink
+    "or=1;4;38;2;168;31;88" # broken symlink -> pink, bold, underlined
+    "bo=1;4;38;2;168;31;88"
+    "fi=38;2;35;28;26"     # regular files -> ink
+    "da=38;2;23;97;93"     # dates -> teal
 
-    # file sizes: both the shorthand AND every explicit magnitude, to be safe
-    "sn=38;2;232;165;190"
-    "sb=38;2;110;110;115"
-    "nb=38;2;232;165;190" "nk=38;2;232;165;190" "nm=38;2;232;165;190" "ng=38;2;232;165;190" "nh=38;2;232;165;190"
-    "ub=38;2;110;110;115" "uk=38;2;110;110;115" "um=38;2;110;110;115" "ug=38;2;110;110;115" "uh=38;2;110;110;115"
+    # file sizes: numbers teal, units ink
+    "sn=38;2;23;97;93"
+    "sb=38;2;35;28;26"
+    "nb=38;2;23;97;93" "nk=38;2;23;97;93" "nm=38;2;23;97;93" "ng=38;2;23;97;93" "nh=38;2;23;97;93"
+    "ub=38;2;35;28;26" "uk=38;2;35;28;26" "um=38;2;35;28;26" "ug=38;2;35;28;26" "uh=38;2;35;28;26"
 
     # owner / group
-    "uu=38;2;217;143;163"  # you
-    "un=38;2;110;110;115"  # someone else
-    "uR=38;2;255;59;48"    # root
-    "gu=38;2;110;110;115"
-    "gn=38;2;110;110;115"
+    "uu=38;2;23;97;93"     # you
+    "un=38;2;35;28;26"     # someone else
+    "uR=1;38;2;168;31;88"  # root
+    "gu=38;2;35;28;26"
+    "gn=38;2;35;28;26"
 
     # permission bits
-    "ur=38;2;217;143;163" "uw=38;2;217;143;163" "ux=38;2;217;143;163" "ue=38;2;217;143;163"
-    "gr=38;2;110;110;115" "gw=38;2;110;110;115" "gx=38;2;110;110;115"
-    "tr=38;2;110;110;115" "tw=38;2;110;110;115" "tx=38;2;110;110;115"
+    "ur=38;2;23;97;93" "uw=38;2;23;97;93" "ux=38;2;23;97;93" "ue=38;2;23;97;93"
+    "gr=38;2;35;28;26" "gw=38;2;35;28;26" "gx=38;2;35;28;26"
+    "tr=38;2;35;28;26" "tw=38;2;35;28;26" "tx=38;2;35;28;26"
 
-    "xx=38;2;110;110;115"  # punctuation/dashes
+    "xx=38;2;35;28;26"     # punctuation/dashes
   ];
 
   
@@ -218,7 +219,7 @@ in
       };
       directory = {
         format = "[ $path ]($style)";
-        style = "bold bg:${accent_bg} fg:${palette.text}";
+        style = "bold bg:${accent_bg} fg:${palette.cream}";
       };
       git_branch = {
         symbol = "";
@@ -232,7 +233,7 @@ in
       git_status = {
         conflicted = "​";
         deleted = "​";
-        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style) ";
+        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](${palette.pink}) ($ahead_behind$stashed)]($style) ";
         modified = "​";
         renamed = "​";
         staged = "​";

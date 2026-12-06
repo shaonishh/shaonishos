@@ -1,5 +1,6 @@
 let
   g = (import ./gruvbox.nix).theme;
+  p = import ./palette.nix;
 in
 {
   gruvbox = {
@@ -32,31 +33,13 @@ in
   };
 
   pink = {
-    background = "#FBEFE4";
-    foreground = "#4A3B3B";
-    cursor = "#3E7C7B";
-    cursorText = "#FBEFE4";
-    selectionBg = "#F7CBD8";
-    selectionFg = "#4A3B3B";
-    normal = {
-      black = "#4A3B3B";
-      red = "#B83A5A";
-      green = "#3F7A4A";
-      yellow = "#9A6A1A";
-      blue = "#3B6FB0";
-      magenta = "#A04A8C";
-      cyan = "#2F7F7B";
-      white = "#A89888";
-    };
-    bright = {
-      black = "#6E5B5B";
-      red = "#D0506F";
-      green = "#4F9A5C";
-      yellow = "#B8842A";
-      blue = "#4F86C9";
-      magenta = "#B863A3";
-      cyan = "#3E9A95";
-      white = "#8A7A72";
-    };
+    background = p.bg;
+    foreground = p.ink;
+    cursor = p.ink;
+    cursorText = p.bg;
+    selectionBg = p.pink;
+    selectionFg = p.bg;
+    normal = p.ansi.normal;
+    bright = p.ansi.bright;
   };
 }

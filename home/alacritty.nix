@@ -71,7 +71,7 @@ in
       bell = {
         animation = "EaseOutExpo";
         duration = 0;
-        color = "#B8842A";
+        color = "#A81F58";
         command = "None";
       };
 

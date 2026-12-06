@@ -17,27 +17,27 @@ in
   xdg.configFile."noctalia/palettes/macos.json".text = builtins.toJSON {
     light = {
       mPrimary = palette.pink;
-      mOnPrimary = "#1D1D1F";
-      mSecondary = palette.rose;
-      mOnSecondary = "#1D1D1F";
-      mTertiary = "#007AFF";
-      mOnTertiary = "#FFFFFF";
-      mError = "#FF3B30";
-      mOnError = "#FFFFFF";
-      mSurface = "#F5F5F7";
-      mOnSurface = "#1D1D1F";
-      mSurfaceVariant = "#E8E8ED";
-      mOnSurfaceVariant = "#636366";
-      mOutline = "#D2D2D7";
-      mShadow = "#1D1D1F";
-      mHover = "#E3E3E8";
-      mOnHover = "#1D1D1F";
+      mOnPrimary = palette.bg;
+      mSecondary = palette.teal;
+      mOnSecondary = palette.bg;
+      mTertiary = palette.teal;
+      mOnTertiary = palette.bg;
+      mError = palette.pink;
+      mOnError = palette.bg;
+      mSurface = palette.bg;
+      mOnSurface = palette.ink;
+      mSurfaceVariant = palette.bg;
+      mOnSurfaceVariant = palette.ink;
+      mOutline = palette.ink;
+      mShadow = palette.ink;
+      mHover = palette.pink;
+      mOnHover = palette.bg;
       terminal = terminals.pink;
     };
     dark = {
-      mPrimary = palette.pink;
+      mPrimary = palette.pinkSoft;
       mOnPrimary = "#1D1D1F";
-      mSecondary = palette.rose;
+      mSecondary = palette.roseSoft;
       mOnSecondary = "#1D1D1F";
       mTertiary = "#0A84FF";
       mOnTertiary = "#FFFFFF";
@@ -56,10 +56,10 @@ in
         foreground = "#F5F5F7";
         cursor = "#F5F5F7";
         cursorText = "#1E1E1E";
-        selectionBg = palette.pink;
+        selectionBg = palette.pinkSoft;
         selectionFg = "#1D1D1F";
-        normal = palette.ansi.normal;
-        bright = palette.ansi.bright;
+        normal = palette.ansiDark.normal;
+        bright = palette.ansiDark.bright;
       };
     };
   };
@@ -135,7 +135,7 @@ in
       # Shell panels
       shell = {
         offline_mode = false;
-        settings_window_translucent = true;
+        settings_window_translucent = false;
 
         screenshot = {
           directory = "/home/${username}/Pictures/Screenshots";
@@ -146,7 +146,7 @@ in
           borders = true;
           border_color = "outline_variant";
           border_width = 1.0;
-          shadow = true;
+          shadow = false;
           list_item_background = false;
         };
       };
@@ -218,8 +218,8 @@ in
         default = {
           position = "top";
           thickness = 26;
-          background_opacity = 0.35;
-          compositor_blur = true;
+          background_opacity = 1.0;
+          compositor_blur = false;
           radius = 0;
           radius_top_left = 0;
           radius_top_right = 0;
@@ -230,7 +230,7 @@ in
           widget_spacing = 18;
           font_weight = 700;
           capsule = false;
-          capsule_opacity = 0.6;
+          capsule_opacity = 1.0;
           start = [ "osname" "clock" "launcher" "wallpaper" "workspaces" "active_app" ];
           center = [ ];
           end = [

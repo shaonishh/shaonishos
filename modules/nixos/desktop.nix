@@ -36,28 +36,28 @@ in
         corner_radius_scale = 0.0;
         font_family = "Iosevka";
         palette = {
-          primary = palette.deepTeal;
-          on_primary = palette.cream;
-          secondary = palette.rose;
-          on_secondary = palette.text;
+          primary = palette.pink;
+          on_primary = palette.bg;
+          secondary = palette.teal;
+          on_secondary = palette.bg;
           tertiary = palette.teal;
-          on_tertiary = palette.text;
-          error = palette.error;
-          on_error = palette.cream;
-          surface = palette.cream;
-          on_surface = palette.text;
-          surface_variant = palette.surface;
-          on_surface_variant = palette.text;
-          outline = palette.pink;
-          shadow = palette.text;
+          on_tertiary = palette.bg;
+          error = palette.pink;
+          on_error = palette.bg;
+          surface = palette.bg;
+          on_surface = palette.ink;
+          surface_variant = palette.bg;
+          on_surface_variant = palette.ink;
+          outline = palette.ink;
+          shadow = palette.ink;
           hover = palette.pink;
-          on_hover = palette.text;
+          on_hover = palette.bg;
         };
         wallpaper = {
           path = "${wallpaper}";
           fill_mode = "crop";
-          blur = 0.7;
-          tint = 0.2;
+          blur = 0.0;
+          tint = 0.0;
         };
       };
       clock = {

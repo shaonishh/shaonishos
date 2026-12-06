@@ -7,7 +7,7 @@
     settings = {
       browser = {
         color_scheme = "light";
-        background_opacity = 0.8;
+        background_opacity = 1.0;
         view_mode = "grid";
         show_hidden = false;
         density = "comfortable";

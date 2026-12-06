@@ -1,15 +1,49 @@
-{
-  cream = "#FAF3E8";        # macOS light window background
-  surface = "#F3E9D8";      # macOS sidebar/panel white
-  pink = "#E8A5BE";       # soft pink accent (back!)
-  rose = "#D98FA3";       # soft pink, darker variant
-  deepTeal = "#E8A5BE";   # used as primary accent — now pink
-  teal = "#34C759";         # macOS system green
-  text = "#1D1D1F";         # macOS near-black text
-  muted = "#6E6E73";        # macOS secondary gray text
-  error = "#FF3B30";        # macOS system red
+# The ONLY four colors. Every other file in the system points at these.
+# The website (site-src/style.css) uses the same four hex values.
+rec {
+  bg = "#FBEFE4";    # the one beige: terminal, desktop, website
+  ink = "#231C1A";   # the "black": warm dark brown-black
+  teal = "#17615D";
+  pink = "#A81F58";
 
+  # Names other files already use. They all resolve to the four colors above.
+  cream = bg;
+  surface = bg;
+  text = ink;
+  muted = ink;
+  rose = pink;
+  deepTeal = teal;
+  error = pink;
+
+  # Terminal colors, using only the four colors.
+  # Edit this one block if you want different colors in terminal programs.
   ansi = {
+    normal = {
+      black = ink;
+      red = pink;
+      green = teal;
+      yellow = ink;
+      blue = teal;
+      magenta = pink;
+      cyan = teal;
+      white = ink;
+    };
+    bright = {
+      black = teal;
+      red = pink;
+      green = teal;
+      yellow = ink;
+      blue = teal;
+      magenta = pink;
+      cyan = teal;
+      white = ink;
+    };
+  };
+
+  # Old soft colors, kept only so the dark theme variant keeps working.
+  pinkSoft = "#E8A5BE";
+  roseSoft = "#D98FA3";
+  ansiDark = {
     normal = {
       black = "#1D1D1F";
       red = "#FF3B30";

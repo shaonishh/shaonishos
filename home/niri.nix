@@ -58,16 +58,12 @@ in
         }
         border {
             width 4
-            active-color "#FF2E88"
-            inactive-color "${palette.rose}70"
-            urgent-color "${palette.error}"
+            active-color "${palette.pink}"
+            inactive-color "${palette.teal}"
+            urgent-color "${palette.ink}"
         }
         shadow {
-            on
-            softness 40
-            spread 2
-            offset x=0 y=6
-            color "#1D1D1F40"
+            off
         }
     }
 

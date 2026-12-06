@@ -24,14 +24,12 @@
 
     luciole.url = "github:noctalia-dev/luciole";
 
-
     pjsk-cursors = {
       url = "github:MystiaFin/pjsk-cursors-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim.url = "github:nix-community/nixvim";
-
 
     treefmt = {
       url = "github:numtide/treefmt-nix";
@@ -60,7 +58,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs-u";
     };
 
-   
     systems.url = "github:nix-systems/x86_64-linux";
 
     process = {
@@ -173,7 +170,156 @@
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    # ================= extra inputs (merged from the 277-line paste) =================
+    # Names already present above (nix-index-database, treefmt-nix, firefox-addons,
+    # nixos-hardware, flake-parts, impermanence, crane, process, drugtracker2,
+    # zlequalizer, systems) are intentionally NOT repeated: a duplicate name is a hard error.
+
+    # --- secrets ---
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # --- theming / shell / launchers ---
+    matugen = {
+      url = "github:InioX/Matugen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-colors = {
+      url = "github:misterio77/nix-colors";
+      inputs.nixpkgs-lib.follows = "flake-parts/nixpkgs-lib";
+    };
+    sherlock = {
+      url = "github:Skxxtz/sherlock";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    elephant.url = "github:abenz1267/elephant";
+    walker = {
+      url = "github:abenz1267/walker";
+      inputs.elephant.follows = "elephant";
+    };
+    ambxst.url = "github:Axenide/Ambxst";
+    wallpapers = {
+      url = "github:NotAShelf/wallpkgs";
+      flake = false;
+    };
+    moonlight = {
+      url = "github:moonlight-mod/moonlight";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # --- flake structure / wrappers ---
+    import-tree.url = "github:vic/import-tree";
+    import-tree-denful.url = "github:denful/import-tree";
+    flake-file.url = "github:denful/flake-file";
+    den.url = "github:vic/den/v0.10.0";
+    flake-aspects.url = "github:vic/flake-aspects/v0.5.0";
+    wrappers = {
+      url = "github:lassulus/wrappers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # viperML/wrapper-manager moved from GitHub to Codeberg (notice in its old README)
+    wrapper-manager.url = "git+https://codeberg.org/viperML/wrapper-manager";
+    utils.url = "github:numtide/flake-utils";
+
+    # --- editor ---
+    nvf = {
+      url = "github:notashelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    outline-treesitter-provider-nvim = {
+      url = "github:epheien/outline-treesitter-provider.nvim";
+      flake = false;
+    };
+
+    # --- system / hardware / boot ---
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-ld = {
+      url = "github:Mic92/nix-ld";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-alien = {
+      url = "github:thiagokokada/nix-alien";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nix-index-database.follows = "nix-index-database";
+    };
+    nixos-facter-modules.url = "github:nix-community/nixos-facter-modules";
+    watt.url = "github:NotAShelf/watt";
+    maccel.url = "github:Gnarus-G/maccel";
+    scx_cake = {
+      url = "github:michaelBelsanti/scx?dir=.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    srvos = {
+      url = "github:nix-community/srvos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # --- nix tooling / caches ---
+    ncro = {
+      url = "github:feel-co/ncro";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    ncro-http-compression = {
+      url = "github:Chaostheorie/ncro/cr-http-compression";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    niks3 = {
+      url = "github:Mic92/niks3";
+      inputs.nixpkgs.follows = "nixpkgs-u";
+    };
+
+    # --- games ---
+    nix-minecraft = {
+      url = "github:Infinidoge/nix-minecraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # --- third-party personal repos (github ones verified to exist; the
+    # codeberg / git.cobalt.rocks ones could NOT be verified from my sandbox) ---
+    alanp-web = {
+      url = "github:alanpq/website";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    enigmatica = {
+      url = "git+https://codeberg.org/Liyua/enigmatica-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.import-tree.follows = "import-tree";
+    };
+    wallpapers-cobalt = {
+      url = "gitlab:cobalt/wallpapers/main?host=git.cobalt.rocks";
+      flake = false;
+    };
+    ipp-rmapi = {
+      url = "gitlab:cobalt/ipp-rmapi/main?host=git.cobalt.rocks";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "utils";
+      };
+    };
+    keeplink-exporter = {
+      url = "gitlab:cobalt/keeplink-exporter/cr-multi?host=git.cobalt.rocks";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "utils";
+      };
+    };
   };
+
 
   outputs =
     {
