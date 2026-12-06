@@ -48,15 +48,15 @@
   function ic(n, cls) { return '<svg class="i ' + (cls || "") + '" viewBox="0 0 16 16"><path d="' + P[n] + '"' + (n === "dots" ? ' stroke-width="2.6"' : "") + "/></svg>"; }
   var NIXLOGO = (function () {
     var A = "M-4.5 -4L-13 -19-3 -36 6 -36-4 -19 1 -10z", B = "M7 -8L2 -17 13 -36 22 -36 13 -20 16 -14z", h = "";
-    for (var i = 0; i < 6; i++) h += '<g transform="rotate(' + (i * 60) + ')" fill="' + (i % 2 ? "#7ebae4" : "#5277c3") + '"><path d="' + A + '"/><path d="' + B + '"/></g>';
+    for (var i = 0; i < 6; i++) h += '<g transform="rotate(' + (i * 60) + ')" style="fill:var(' + (i % 2 ? "--pink" : "--teal") + ')"><path d="' + A + '"/><path d="' + B + '"/></g>';
     return '<svg viewBox="-42 -42 84 84">' + h + "</svg>";
   })();
   function repoIcon() { return '<span class="ricon">' + (R.icon ? '<img src="' + esc(R.icon) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : NIXLOGO) + "</span>"; }
   function avatarSrc() {
     if (R.avatar) return R.avatar;
-    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f3e4d3"/><rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" fill="#d63a7a"/><text x="50" y="62" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#fff8f0">' + esc(R.owner.charAt(0)) + "</text></svg>");
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fbefe4"/><rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" fill="#a81f58"/><text x="50" y="62" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#fbefe4">' + esc(R.owner.charAt(0)) + "</text></svg>");
   }
-  var LOGO = '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3" transform="rotate(45 16 16)" fill="#d63a7a"/><g fill="none" stroke="#fff8f0" stroke-width="2" stroke-linecap="round"><path d="M13 21V12M13 15.5c4 0 5-1.5 5-3.5"/></g><g fill="#fff8f0"><circle cx="13" cy="11" r="2"/><circle cx="13" cy="21.5" r="2"/><circle cx="18.5" cy="11" r="2"/></g></svg>';
+  var LOGO = '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3" transform="rotate(45 16 16)" style="fill:var(--pink)"/><g fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--bg)"><path d="M13 21V12M13 15.5c4 0 5-1.5 5-3.5"/></g><g style="fill:var(--bg)"><circle cx="13" cy="11" r="2"/><circle cx="13" cy="21.5" r="2"/><circle cx="18.5" cy="11" r="2"/></g></svg>';
 
   /* ---------- data ---------- */
   var files = {}, dirs = {}, allPaths = [];
@@ -95,7 +95,7 @@
       t[l[0]] = t[l[0]] || { name: l[0], color: l[1], b: 0 }; t[l[0]].b += f[1]; total += f[1];
     });
     var arr = Object.keys(t).map(function (k) { return t[k]; }).sort(function (a, b) { return b.b - a.b; });
-    arr.forEach(function (x) { x.pct = total ? (x.b * 100 / total) : 0; });
+    arr.forEach(function (x, i) { x.pct = total ? (x.b * 100 / total) : 0; x.color = ["var(--teal)", "var(--pink)", "var(--ink)"][i % 3]; });
     return arr;
   }
   var LS = langStats();

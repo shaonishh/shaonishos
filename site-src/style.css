@@ -1,8 +1,15 @@
 :root{
-  --bg:#fbefe4; --panel:#fff8f0; --nav:#f3e4d3; --border:#e2cdb8; --border2:#ecdcc9;
-  --text:#4a3b3b; --muted:#6e5b5b; --faint:#9a8676;
-  --link:#2f6f6b; --accent:#d63a7a; --crimson:#b8305f; --hover:#fbefe4; --tag:#f3e4d3;
-  --k:#b8305f; --s:#4d7c2f; --n:#a0522d; --c:#9a8676; --b:#2f6f6b;
+  /* THE ONLY FOUR COLORS. Change the beige in one place; nothing else is a color. */
+  --bg:#fbefe4;     /* page background: set this to your Alacritty background hex */
+  --ink:#231c1a;    /* the "black": warm dark brown-black */
+  --teal:#17615d;
+  --pink:#a81f58;
+  /* every other name below just points at one of the four */
+  --panel:var(--bg); --nav:var(--bg); --hover:var(--bg); --tag:var(--bg);
+  --border:var(--ink); --border2:var(--ink);
+  --text:var(--ink); --muted:var(--ink); --faint:var(--teal);
+  --link:var(--teal); --accent:var(--pink); --crimson:var(--pink);
+  --k:var(--pink); --s:var(--teal); --n:var(--ink); --c:var(--ink); --b:var(--teal);
   --mono:"JetBrains Mono","Iosevka","Spline Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
@@ -19,7 +26,7 @@ svg.i.f{fill:currentColor;stroke:none}
 .nav .tabs{display:flex;align-items:stretch;margin:8px 0 0;border:1px solid var(--border);border-bottom:0;background:var(--panel)}
 .nav .tab{display:flex;align-items:center;gap:6px;padding:0 12px;color:var(--muted);border-left:3px solid transparent}
 .nav .tab:hover{color:var(--text)}
-.nav .tab.on{color:var(--text);border-left-color:var(--accent);background:linear-gradient(90deg,#f9dfe6,transparent 70%)}
+.nav .tab.on{color:var(--text);border-left-color:var(--accent);font-weight:700}
 .nav .tab .count{background:var(--tag);border:1px solid var(--border);padding:0 6px;font-size:13.5px;margin-left:2px}
 .nav .tab.dis{opacity:.45;cursor:default}
 
@@ -58,10 +65,10 @@ svg.i.f{fill:currentColor;stroke:none}
 .toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .toolbar .sp{flex:1}
 .clone{display:flex;align-items:stretch}
-.clone .proto{background:var(--accent);color:#fff;padding:3px 12px;display:flex;align-items:center;font-weight:600}
+.clone .proto{background:var(--accent);color:var(--bg);padding:3px 12px;display:flex;align-items:center;font-weight:600}
 .clone input{width:340px;max-width:60vw;background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:3px 10px;font:inherit}
 .menuwrap{position:relative}
-.menu{position:absolute;z-index:30;top:100%;margin-top:2px;min-width:200px;background:var(--panel);border:1px solid var(--border);box-shadow:0 6px 18px #4a3b3b22;display:none}
+.menu{position:absolute;z-index:30;top:100%;margin-top:2px;min-width:200px;background:var(--panel);border:1px solid var(--border);display:none}
 .menu.right{right:0}
 .menu.open{display:block}
 .menu a,.menu div.it{display:flex;align-items:center;gap:8px;padding:6px 12px;color:var(--text);cursor:pointer}
@@ -78,7 +85,7 @@ input:focus,select:focus{outline:1px solid var(--accent)}
 
 /* commit row */
 .crow{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--border);border-bottom:0;background:var(--panel);overflow:hidden}
-.crow .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;flex:none}
+.crow .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;flex:none}
 .crow .au{text-transform:uppercase;font-size:13.5px;color:var(--accent);font-weight:600}
 .crow .sha{background:var(--tag);border:1px solid var(--border);padding:0 8px;font-size:14.5px;color:var(--text)}
 .crow .msg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;font-size:13.5px}
@@ -131,8 +138,8 @@ input:focus,select:focus{outline:1px solid var(--accent)}
 .code td.ln a{color:var(--faint)}
 .code td.ln a:hover{color:var(--accent)}
 .code td.cd{padding:0 14px 0 8px;white-space:pre;tab-size:4}
-.code tr.hl{background:#fbe0ea}
-.code tr:target{background:#fbe0ea}
+.code tr.hl td.ln{border-left:4px solid var(--pink);color:var(--pink);font-weight:700}
+.code tr.hl td.cd{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
 .tk-k{color:var(--k)}.tk-s{color:var(--s)}.tk-n{color:var(--n)}.tk-c{color:var(--c);font-style:italic}.tk-b{color:var(--b)}
 
 /* find file / search */
@@ -141,7 +148,7 @@ input:focus,select:focus{outline:1px solid var(--accent)}
 .res .rh{padding:7px 14px;background:var(--nav);border-bottom:1px solid var(--border);display:flex;gap:10px}
 .res .rl{display:flex;gap:14px;padding:2px 14px;white-space:pre;overflow:auto}
 .res .rl .n{color:var(--faint);min-width:40px;text-align:right}
-.res mark{background:#f9c4d6;color:var(--text)}
+.res mark{background:var(--pink);color:var(--bg)}
 .empty{padding:26px;text-align:center;color:var(--muted)}
 
 /* activity */
@@ -153,7 +160,7 @@ input:focus,select:focus{outline:1px solid var(--accent)}
 .crow.l:last-child{border-bottom:1px solid var(--border)}
 .crow.l .msg{text-transform:none;font-size:15px}
 .hbars{display:flex;align-items:flex-end;gap:2px;height:80px;padding:10px 14px}
-.hbars i{flex:1;background:var(--accent);min-width:3px;opacity:.85}
+.hbars i{flex:1;background:var(--accent);min-width:3px;opacity:1}
 
 /* profile */
 .prof{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
@@ -260,3 +267,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .foot a{margin:0 10px 0 8px}
   .foot .ok{margin-left:0;white-space:nowrap}
 }
+
+/* ===== four-color rules: no tints, no fades, no gradients, no shadows ===== */
+::selection{background:var(--pink);color:var(--bg)}
+::placeholder{color:var(--teal);opacity:1}
+.frow,.side li{border-top-style:dotted}
+.md h1,.md h2,.md h3{border-bottom-style:dotted}
+.frow:first-child,.side li:first-child{border-top-width:0}
+.btn:hover{background:var(--pink);color:var(--bg)}
+.btn.icon:hover{border-color:var(--ink)}
+.menu a:hover,.menu div.it:hover{background:var(--pink);color:var(--bg)}
+.frow:hover{background:var(--bg)}
+.frow:hover .nm a,.nav .tab:hover{text-decoration:underline}
+.nav .tab.on{background:var(--bg)}
+.btn.dis,.btn.icon.dis{opacity:1;border:1px dashed var(--ink);color:var(--ink);cursor:not-allowed}
+.nav .tab.dis{opacity:1;color:var(--ink);text-decoration:line-through}
+.langbar i{border-right:2px solid var(--bg)}
+.langbar i:last-child{border-right:0}
+.hbars i{opacity:1}
+svg{fill:var(--ink)}
