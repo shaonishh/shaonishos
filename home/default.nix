@@ -16,6 +16,9 @@
     ./activeapp.nix
     ./apps.nix
     ./neovim.nix
+    ./yt-dlp.nix
+    ./nushell.nix
+    ./cli-tools.nix
   ];
 
   home = {

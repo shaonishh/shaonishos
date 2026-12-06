@@ -98,7 +98,7 @@ in
 
       terminal = {
         shell = {
-          program = "${pkgs.zsh}/bin/zsh";
+          program = "${pkgs.nushell}/bin/nu";
           args = [ "-l" ];
         };
       };

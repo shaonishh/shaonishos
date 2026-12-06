@@ -17,6 +17,8 @@
     ../../modules/nixos/cachix.nix
     ../../modules/nixos/intel-drivers.nix
     ../../modules/nixos/desktop.nix
+    ../../modules/nixos/silent-boot.nix
+    ../../modules/nixos/firefox-policies.nix
     ../../modules/nixos/hyprland.nix
     ../../modules/nixos/garden-options.nix
     ../../modules/nixos/bluetooth.nix
