@@ -1,7 +1,7 @@
 # The ONLY four colors. Every other file in the system points at these.
 # The website (site-src/style.css) uses the same four hex values.
 rec {
-  bg = "#FBEFE4";    # the one beige: terminal, desktop, website
+  bg = "#F9F9F7";    # the one background: terminal, desktop, website (the Claude app reply-area color, measured from a screenshot)
   ink = "#231C1A";   # the "black": warm dark brown-black
   teal = "#17615D";
   pink = "#A81F58";

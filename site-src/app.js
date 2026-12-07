@@ -54,7 +54,7 @@
   function repoIcon() { return '<span class="ricon">' + (R.icon ? '<img src="' + esc(R.icon) + '" alt="" style="width:100%;height:100%;object-fit:contain">' : NIXLOGO) + "</span>"; }
   function avatarSrc() {
     if (R.avatar) return R.avatar;
-    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fbefe4"/><rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" fill="#a81f58"/><text x="50" y="62" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#fbefe4">' + esc(R.owner.charAt(0)) + "</text></svg>");
+    return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f9f9f7"/><rect x="22" y="22" width="56" height="56" rx="8" transform="rotate(45 50 50)" fill="#a81f58"/><text x="50" y="62" font-family="monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#f9f9f7">' + esc(R.owner.charAt(0)) + "</text></svg>");
   }
   var LOGO = '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3" transform="rotate(45 16 16)" style="fill:var(--pink)"/><g fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--bg)"><path d="M13 21V12M13 15.5c4 0 5-1.5 5-3.5"/></g><g style="fill:var(--bg)"><circle cx="13" cy="11" r="2"/><circle cx="13" cy="21.5" r="2"/><circle cx="18.5" cy="11" r="2"/></g></svg>';
 

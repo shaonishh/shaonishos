@@ -1,6 +1,6 @@
 :root{
   /* THE ONLY FOUR COLORS. Change the beige in one place; nothing else is a color. */
-  --bg:#fbefe4;     /* page background: set this to your Alacritty background hex */
+  --bg:#f9f9f7;     /* the one page background; same value as bg in lib/palette.nix */
   --ink:#231c1a;    /* the "black": warm dark brown-black */
   --teal:#17615d;
   --pink:#a81f58;
