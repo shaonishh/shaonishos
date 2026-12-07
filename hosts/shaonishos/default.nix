@@ -17,6 +17,8 @@
     ../../modules/nixos/cachix.nix
     ../../modules/nixos/intel-drivers.nix
     ../../modules/nixos/desktop.nix
+    ../../modules/nixos/extra-apps.nix
+    ../../modules/nixos/media.nix
     ../../modules/nixos/silent-boot.nix
     ../../modules/nixos/firefox.nix
     ../../modules/nixos/hyprland.nix
