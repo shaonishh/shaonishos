@@ -1,11 +1,3 @@
-# Firefox configuration for NixOS.
-#
-# Import this module from hosts/shaonishos/default.nix.
-# The complete 454-line source supplied by the user is preserved verbatim
-# at the end of this file. Thorn and Unify are source-specific wrappers;
-# their Firefox settings have been translated into native NixOS policies
-# here wherever the Firefox/NixOS interfaces support them.
-
 { ... }:
 
 {
