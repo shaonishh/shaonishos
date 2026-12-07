@@ -58,43 +58,8 @@
           private_browsing = true;
         };
 
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-          default_area = "menupanel";
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/vimium-ff/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing = true;
-        };
-
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
-          default_area = "menupanel";
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing = false;
-        };
-
-        "{49aa8e5f-f9d6-4556-a881-010b048e8636}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/spirited-away/latest.xpi";
-          installation_mode = "force_installed";
-          updates_disabled = true;
-        };
-
         "idcac-pub@guus.ninja" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/istilldontcareaboutcookies/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
-        "jid0-adyhmvsP91nUO8pRv0Mn2VKeB84@jetpack" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/raindropio/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
-        "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/refined-github-/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
-        "{6031c27b-5ae2-4449-a7fd-ac7feabb4ef3}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/sci-hub-addon/latest.xpi";
           installation_mode = "force_installed";
         };
 
@@ -626,28 +591,10 @@
                     installation_mode = "force_installed";
                     private_browsing = true;
                   };
-                  "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-                    default_area = "menupanel";
-                    install_url = "https://addons.mozilla.org/firefox/downloads/latest/vimium-ff/latest.xpi";
-                    installation_mode = "force_installed";
-                    private_browsing = true;
-                  };
-                  "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
-                    default_area = "menupanel";
-                    install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
-                    installation_mode = "force_installed";
-                    private_browsing = false;
-                  };
 
                     installation_mode = "force_installed";
                     private_browsing = true;
                   };
-                  "{49aa8e5f-f9d6-4556-a881-010b048e8636}" = {
-                    install_url = "https://addons.mozilla.org/firefox/downloads/latest/spirited-away/latest.xpi";
-                    installation_mode = "force_installed";
-                    updates_disabled = true;
-                  };
-                };
 
                 InstallAddonsPermission = {
                   Default = true;
@@ -742,11 +689,7 @@
           programs.firefox.policies.ExtensionSettings = builtins.listToAttrs [
             # find in source page by `byGUID`
             # keep-sorted start
-            (extension "bitwarden-password-manager" "{446900e4-71c2-419f-a6a7-df9c091e268b}")
             (extension "istilldontcareaboutcookies" "idcac-pub@guus.ninja")
-            (extension "raindropio" "jid0-adyhmvsP91nUO8pRv0Mn2VKeB84@jetpack")
-            (extension "refined-github-" "{a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad}")
-            (extension "sci-hub-addon" "{6031c27b-5ae2-4449-a7fd-ac7feabb4ef3}")
             (extension "sponsorblock" "sponsorBlocker@ajay.app")
             (extension "tabliss" "extension@tabliss.io")
             (extension "tampermonkey" "firefox@tampermonkey.net")
