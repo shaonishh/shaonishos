@@ -65,8 +65,7 @@
           installation_mode = "force_installed";
           private_browsing = true;
         };
-
-        
+       }; 
       FirefoxHome = {
         Highlights = false;
         Pocket = false;
@@ -258,7 +257,7 @@
   };
 }
 
-/*
+#
   {
     config,
     pkgs,
