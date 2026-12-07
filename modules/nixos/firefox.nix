@@ -68,29 +68,13 @@
           installation_mode = "force_installed";
         };
 
-        "extension@tabliss.io" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/tabliss/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
-        "firefox@tampermonkey.net" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/tampermonkey/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
         "{3c078156-979c-498b-8990-85f7987dd929}" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
           installation_mode = "force_installed";
           private_browsing = true;
         };
 
-        "userchrome-toggle-extended@n2ezr.ru" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/userchrome-toggle-extended/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing = true;
-        };
-      };
-
+        
       FirefoxHome = {
         Highlights = false;
         Pocket = false;
@@ -691,11 +675,8 @@
             # keep-sorted start
             (extension "istilldontcareaboutcookies" "idcac-pub@guus.ninja")
             (extension "sponsorblock" "sponsorBlocker@ajay.app")
-            (extension "tabliss" "extension@tabliss.io")
-            (extension "tampermonkey" "firefox@tampermonkey.net")
             (extensionPriv "sidebery" "{3c078156-979c-498b-8990-85f7987dd929}")
             (extensionPriv "ublock-origin" "uBlock0@raymondhill.net")
-            (extensionPriv "userchrome-toggle-extended" "userchrome-toggle-extended@n2ezr.ru")
             # keep-sorted end
           ];
         };
