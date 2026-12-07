@@ -60,11 +60,6 @@
           installation_mode = "force_installed";
         };
 
-        "{3c078156-979c-498b-8990-85f7987dd929}" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
-          installation_mode = "force_installed";
-          private_browsing = true;
-        };
       };
       FirefoxHome = {
         Highlights = false;
@@ -666,7 +661,6 @@
             # keep-sorted start
             (extension "istilldontcareaboutcookies" "idcac-pub@guus.ninja")
             (extension "sponsorblock" "sponsorBlocker@ajay.app")
-            (extensionPriv "sidebery" "{3c078156-979c-498b-8990-85f7987dd929}")
             (extensionPriv "ublock-origin" "uBlock0@raymondhill.net")
             # keep-sorted end
           ];
