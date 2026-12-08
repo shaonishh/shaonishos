@@ -60,6 +60,12 @@ done < "$TMP/dirs.txt"
 # ---- history ---------------------------------------------------------------
 git log -n 300 --format='%h%x09%ct%x09%an%x09%s' > "$TMP/log.tsv"
 
+# contributors: commit authors plus Co-authored-by trailers, counted per name (like GitHub)
+{
+  git log --format='%an'
+  git log --format='%(trailers:key=Co-authored-by,valueonly)' | sed -E 's/[[:space:]]*<[^>]*>[[:space:]]*$//' | sed '/^[[:space:]]*$/d'
+} | sort | uniq -c | sort -rn -k1,1 | sed -E 's/^[[:space:]]*([0-9]+)[[:space:]]+/\1\t/' > "$TMP/contrib.tsv"
+
 COMMITS="$(git rev-list --count HEAD)"
 BRANCHES="$(git for-each-ref refs/heads | wc -l | tr -d ' ')"
 TAGS="$(git tag | wc -l | tr -d ' ')"
@@ -89,6 +95,8 @@ for t in $TOPICS; do TOPICS_JS="$TOPICS_JS\"$t\","; done
   esc < "$TMP/dirs.tsv" | awk -F'\t' '{printf "[\"%s\",\"%s\",%s,\"%s\"],\n",$1,$2,$3,$4}'
   printf '],\nlog:[\n'
   esc < "$TMP/log.tsv" | awk -F'\t' '{printf "[\"%s\",%s,\"%s\",\"%s\"],\n",$1,$2,$3,$4}'
+  printf '],\ncontrib:[\n'
+  esc < "$TMP/contrib.tsv" | awk -F'\t' '{printf "[\"%s\",%s],\n",$2,$1}'
   printf ']};\n'
 } > "$OUT/data.js"
 

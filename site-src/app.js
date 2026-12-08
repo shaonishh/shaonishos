@@ -89,7 +89,7 @@
   function langStats() {
     var t = {}, total = 0;
     R.files.forEach(function (f) {
-      if (/^(site-src|docs|tools)\//.test(f[0])) return;
+      if (/^docs\//.test(f[0])) return;
       var l = langOf(f[0]); if (!l) return;
       if (l[0] === "Markdown" || l[0] === "JSON") return; // like linguist: prose/data is not counted
       t[l[0]] = t[l[0]] || { name: l[0], color: l[1], b: 0 }; t[l[0]].b += f[1]; total += f[1];
@@ -99,6 +99,7 @@
     return arr;
   }
   var LS = langStats();
+  function pct(p) { return p > 0 && p < 0.1 ? "<0.1%" : p.toFixed(1) + "%"; }
 
   /* ---------- syntax highlighting ---------- */
   var KW = {
@@ -209,9 +210,15 @@
       (full ? '<div class="desc">' + esc(R.desc) + "</div>" + (topics ? '<div class="topics">' + topics + "</div>" : "") : '<div style="height:2px"></div>');
   }
   function statsBox() {
-    var bar = LS.map(function (l) { return '<i style="width:' + l.pct + "%;background:" + l.color + '" title="' + esc(l.name) + " " + l.pct.toFixed(1) + '%"></i>'; }).join("");
+    var bar = LS.map(function (l) { return '<i style="width:' + l.pct + "%;background:" + l.color + '" title="' + esc(l.name) + " " + pct(l.pct) + '"></i>'; }).join("");
+    var legend = LS.map(function (l) { return '<span class="lg"><i style="background:' + l.color + '"></i><b>' + esc(l.name) + "</b> " + pct(l.pct) + "</span>"; }).join("");
+    var cs = R.contrib || [];
+    var contribs = cs.length ? '<div class="contribs"><b>Contributors<span class="count">' + cs.length + "</span></b>" + cs.map(function (x) {
+      var av = x[0] === R.author && R.avatar ? '<img class="av" src="' + esc(R.avatar) + '" alt="">' : '<span class="av">' + esc(x[0].charAt(0).toUpperCase()) + "</span>";
+      return '<span class="ct">' + av + '<span class="cn">' + esc(x[0]) + '</span><span class="cc">' + x[1] + " commit" + (x[1] === 1 ? "" : "s") + "</span></span>";
+    }).join("") + "</div>" : "";
     return '<div class="box stats"><div class="row"><span>' + ic("clock") + " " + R.commits + " commit" + (R.commits === 1 ? "" : "s") + "</span><span>" + ic("branch") + " " + R.branches + " branch" + (R.branches === 1 ? "" : "es") +
-      "</span><span>" + ic("tag") + " " + R.tags + " tags</span><span>" + ic("db") + " " + size(R.size) + '</span></div><div class="langbar">' + bar + "</div></div>";
+      "</span><span>" + ic("tag") + " " + R.tags + " tags</span><span>" + ic("db") + " " + size(R.size) + '</span></div><div class="langbar">' + bar + "</div>" + '<div class="langleg">' + legend + "</div>" + contribs + "</div>";
   }
   function branchMenu() {
     return '<div class="menuwrap"><button class="btn br" data-menu="bm">' + ic("branch") + " " + esc(R.branch) + ' &#9662;</button><div class="menu" id="bm"><div class="hd">Branches</div><div class="it">' + ic("chk") + " " + esc(R.branch) + "</div></div></div>";
@@ -373,6 +380,7 @@
     var byDay = {}, order = [], perDay = {};
     R.log.forEach(function (c) { var d = new Date(c[1] * 1000).toDateString(); if (!byDay[d]) { byDay[d] = []; order.push(d); } byDay[d].push(c); });
     var authors = {}; R.log.forEach(function (c) { authors[c[2]] = 1; });
+    var nc = (R.contrib && R.contrib.length) || Object.keys(authors).length;
     var days = order.slice().reverse().slice(-60), max = 1;
     days.forEach(function (d) { perDay[d] = byDay[d].length; max = Math.max(max, byDay[d].length); });
     var bars = days.map(function (d) { return '<i style="height:' + Math.max(6, perDay[d] / max * 100) + '%" title="' + esc(d) + ": " + perDay[d] + ' commits"></i>'; }).join("");
@@ -382,7 +390,7 @@
       }).join("");
     }).join("");
     var html = (kind === "code" ? repoHead() : "") +
-      '<div class="cards"><div class="box card"><b>' + R.commits + "</b>commits on " + esc(R.branch) + '</div><div class="box card"><b>' + Object.keys(authors).length + "</b>contributor" + (Object.keys(authors).length === 1 ? "" : "s") + '</div><div class="box card"><b>' + R.files.length + "</b>files mirrored</div><div class=\"box card\"><b>" + order.length + "</b>active days (last " + R.log.length + " commits)</div></div>" +
+      '<div class="cards"><div class="box card"><b>' + R.commits + "</b>commits on " + esc(R.branch) + '</div><div class="box card"><b>' + nc + "</b>contributor" + (nc === 1 ? "" : "s") + '</div><div class="box card"><b>' + R.files.length + "</b>files mirrored</div><div class=\"box card\"><b>" + order.length + "</b>active days (last " + R.log.length + " commits)</div></div>" +
       '<div class="box"><div class="hbars">' + bars + "</div></div>" + list;
     render(kind === "code" ? "activity" : "profile", html);
   }

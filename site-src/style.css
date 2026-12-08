@@ -59,7 +59,15 @@ svg.i.f{fill:currentColor;stroke:none}
 .stats .row{display:flex;justify-content:space-around;padding:8px;gap:8px;flex-wrap:wrap}
 .stats .row span{display:flex;align-items:center;gap:7px}
 .langbar{display:flex;height:10px}
-.langbar i{display:block;height:100%}
+.langbar i{display:block;height:100%;min-width:4px}
+.langleg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 12px 10px;font-size:14.5px}
+.langleg .lg{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.langleg .lg i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+.contribs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 12px;border-top:1px dotted var(--ink);font-size:14.5px}
+.contribs .count{background:var(--tag);border:1px solid var(--ink);padding:0 6px;font-size:13px;margin-left:6px;font-weight:400}
+.contribs .ct{display:inline-flex;align-items:center;gap:8px}
+.contribs .av{width:22px;height:22px;border-radius:50%;background:var(--pink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;object-fit:cover}
+.contribs .cc{color:var(--teal)}
 
 /* toolbar */
 .toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
