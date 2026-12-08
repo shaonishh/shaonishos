@@ -28,6 +28,7 @@
     ../../modules/nixos/docs.nix
     ../../modules/nixos/noman.nix
     ../../modules/nixos/ddcutil-i2c.nix
+    ../../modules/nixos/power-management.nix
     inputs.home-manager.nixosModules.home-manager
   ];
 
