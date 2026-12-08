@@ -11,3 +11,8 @@ secrets/
 *~
 .DS_Store
 site/
+
+reference/originals/
+reference/*-solarfire.nix
+reference/niri-dms-den.nix
+reference/sops-styx.nix
