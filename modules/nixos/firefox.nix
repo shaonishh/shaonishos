@@ -242,6 +242,7 @@
         currentVersion = 20;
       };
       "general.autoScroll" = true;
+      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       "layers.acceleration.force-enabled" = true;
       "media.hardware-video-decoding.force-enabled" = true;
     };

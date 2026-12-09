@@ -20,6 +20,7 @@
     ./nushell.nix
     ./cli-tools.nix
     ./yazi.nix
+    ./firefox-userchrome.nix
   ];
 
   home = {

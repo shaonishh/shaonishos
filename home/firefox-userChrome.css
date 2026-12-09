@@ -1,0 +1,43 @@
+/* ---- left side of the toolbar: back, forward, reload ---- */
+#back-button,
+#forward-button,
+#reload-button,
+#stop-button,
+#stop-reload-button {
+  display: none !important;
+}
+
+/* ---- right side: extension buttons (extensions still work, just hidden) ---- */
+#unified-extensions-button,
+#nav-bar .webextension-browser-action,
+#nav-bar toolbaritem[data-extensionid],
+#nav-bar toolbarbutton[data-extensionid] {
+  display: none !important;
+}
+
+/* ---- right side: the 3-line menu, downloads, and other buttons ---- */
+#PanelUI-button,
+#downloads-button,
+#fxa-toolbar-menu-button,
+#firefox-view-button,
+#sidebar-button {
+  display: none !important;
+}
+
+/* ---- inside the address bar: star, reader view, zoom, shield ---- */
+#page-action-buttons,
+#star-button-box,
+#reader-mode-button,
+#urlbar-zoom-button,
+#tracking-protection-icon-container {
+  display: none !important;
+}
+
+/* ---- tab bar: new-tab "+", tab list arrow, tab X buttons, window buttons ---- */
+#new-tab-button,
+#tabs-newtab-button,
+#alltabs-button,
+.tabbrowser-tab .tab-close-button,
+.titlebar-buttonbox-container {
+  display: none !important;
+}
