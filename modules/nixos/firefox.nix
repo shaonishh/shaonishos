@@ -243,6 +243,10 @@
       };
       "general.autoScroll" = true;
       "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+      "sidebar.verticalTabs" = true;
+      "sidebar.visibility" = "expand-on-hover";
+      "devtools.chrome.enabled" = true;
+      "devtools.debugger.remote-enabled" = true;
       "layers.acceleration.force-enabled" = true;
       "media.hardware-video-decoding.force-enabled" = true;
     };
