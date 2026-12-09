@@ -1,0 +1,15 @@
+id = "shaonishos/keys"
+name = "Keys"
+version = "1.1.0"
+plugin_api = 43
+author = "shaonishos"
+description = "Searchable, scrollable cheat sheet of every shortcut."
+
+[[panel]]
+id = "sheet"
+entry = "panel.luau"
+width = 1200
+height = 880
+placement = "floating"
+position = "center"
+keyboard_focus = "exclusive"
