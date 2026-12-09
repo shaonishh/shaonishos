@@ -124,7 +124,7 @@ in
 
       # Plugins
       plugins = {
-        enabled = [ "noctalia/wallhaven" "shaonishos/activeapp" ];
+        enabled = [ "noctalia/wallhaven" "shaonishos/activeapp" "kenn/keybind-cheatsheet" "shaonishos/keys" ];
       };
 
       # Wallpapers

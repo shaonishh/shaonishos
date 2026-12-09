@@ -156,6 +156,8 @@ in
 
     binds {
         Mod+Shift+Slash { show-hotkey-overlay; }
+        Mod+F1 { ${noctalia "panel-toggle kenn/keybind-cheatsheet:cheatsheet"} }
+        Mod+F2 { ${noctalia "panel-toggle shaonishos/keys:sheet"} }
 
         Mod+Return { spawn "alacritty"; }
         Mod+B { spawn "firefox"; }

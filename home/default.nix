@@ -21,6 +21,8 @@
     ./cli-tools.nix
     ./yazi.nix
     ./firefox-userchrome.nix
+    ./keybind-cheatsheet.nix
+    ./keys-cheatsheet.nix
   ];
 
   home = {

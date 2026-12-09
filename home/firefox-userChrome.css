@@ -24,10 +24,8 @@
 }
 
 /* ---- inside the address bar: star, reader view, zoom, shield ---- */
-#page-action-buttons,
 #star-button-box,
 #reader-mode-button,
-#urlbar-zoom-button,
 #tracking-protection-icon-container {
   display: none !important;
 }
