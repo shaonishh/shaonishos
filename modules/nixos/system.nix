@@ -145,7 +145,6 @@
     powertop
     keepassxc
     alacritty
-    librewolf-bin
     yazi
     nautilus
     gvfs
