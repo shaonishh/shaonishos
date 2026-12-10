@@ -12,6 +12,7 @@
     ./theme-switch.nix
     ./fastfetch.nix
     ./luciole.nix
+    ./speak.nix
     ./alacritty.nix
     ./activeapp.nix
     ./apps.nix
