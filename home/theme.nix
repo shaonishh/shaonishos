@@ -36,12 +36,6 @@
   };
 
 
-  pjsk-cursor = {
-    enable = true;
-    character = "yoisaki-kanade";
-    animated = true;
-    size = 32;
-  };
 
 
   home.pointerCursor = {

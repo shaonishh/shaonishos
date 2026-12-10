@@ -23,6 +23,7 @@
     ./firefox-userchrome.nix
     ./keybind-cheatsheet.nix
     ./keys-cheatsheet.nix
+    ./cursor.nix
   ];
 
   home = {

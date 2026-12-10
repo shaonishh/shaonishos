@@ -28,8 +28,8 @@ in
     }
 
     cursor {
-        xcursor-theme "pjsk-yoisaki-kanade-animated"
-        xcursor-size 32
+        xcursor-theme "shaonishos-helix"
+        xcursor-size 48
         hide-when-typing
         hide-after-inactive-ms 5000
     }
