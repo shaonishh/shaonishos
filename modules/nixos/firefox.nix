@@ -55,11 +55,6 @@
           installation_mode = "force_installed";
         };
 
-        "sponsorBlocker@ajay.app" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi";
-          installation_mode = "force_installed";
-        };
-
       };
       FirefoxHome = {
         Highlights = false;
@@ -296,7 +291,6 @@
           Extensions = {
             Install = [
               "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
-              "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi"
             ];
           };
           FirefoxHome = {
@@ -665,7 +659,6 @@
             # find in source page by `byGUID`
             # keep-sorted start
             (extension "istilldontcareaboutcookies" "idcac-pub@guus.ninja")
-            (extension "sponsorblock" "sponsorBlocker@ajay.app")
             (extensionPriv "ublock-origin" "uBlock0@raymondhill.net")
             # keep-sorted end
           ];

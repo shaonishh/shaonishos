@@ -172,8 +172,9 @@ in
             Mod+A { spawn "pavucontrol"; }
             Mod+T { spawn "alacritty" "-e" "yazi"; }
 
-            Mod+G { spawn "speak" "clipboard"; }
-            Mod+Shift+G { spawn "speak" "primary"; }
+            Mod+G { spawn "speak" "primary"; }
+            Mod+Shift+G { spawn "speak" "clipboard"; }
+            Mod+Shift+Y { spawn "speak-ctl" "next"; }
             Mod+Ctrl+G { spawn "speak-ctl" "toggle"; }
             Mod+Alt+G { spawn "speak-ctl" "stop"; }
             Mod+Y { spawn "speak-ctl" "panel"; }

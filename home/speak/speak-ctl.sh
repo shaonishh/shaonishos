@@ -26,6 +26,7 @@ killpid() {
 
 case "${1:-}" in
   toggle) send '{"command":["cycle","pause"]}' ;;
+  next) send '{"command":["playlist-next"]}' ;;
   stop)
     [ -f "$RT/producer.pid" ] && killpid "$(cat "$RT/producer.pid")" speak
     [ -f "$RT/mpv.pid" ] && killpid "$(cat "$RT/mpv.pid")" mpv
@@ -39,6 +40,7 @@ case "${1:-}" in
       --text="Read-aloud controls" \
       --button="Pause / Resume:speak-ctl toggle" \
       --button="Stop:speak-ctl stop" \
+      --button="Skip:speak-ctl next" \
       --button="Slower:speak-ctl slower" \
       --button="Faster:speak-ctl faster" \
       --button="0.75x:speak-ctl speed 0.75" \
@@ -47,5 +49,5 @@ case "${1:-}" in
       --button="1.5x:speak-ctl speed 1.5" \
       --button="2x:speak-ctl speed 2.0" \
       --button="Close:0" ;;
-  *) echo "usage: speak-ctl toggle|stop|speed N|faster|slower|panel" >&2; exit 2 ;;
+  *) echo "usage: speak-ctl toggle|stop|next|speed N|faster|slower|panel" >&2; exit 2 ;;
 esac

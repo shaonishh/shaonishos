@@ -4,6 +4,15 @@
 {
   programs.yazi = {
     enable = true;
+    keymap = {
+      mgr.prepend_keymap = [
+        {
+          on = "<A-s>";
+          run = ''shell 'speak file "$0" >/dev/null 2>&1 &' --confirm'';
+          desc = "Read hovered file aloud";
+        }
+      ];
+    };
     theme = {
       mgr = {
         cwd = { fg = palette.teal; bold = true; };
